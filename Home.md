@@ -213,8 +213,10 @@ functions:
 linbutu@linbutu-VirtualBox:~/work/aws/serverless$ 
 ```
 These endpoints can be tested in a browser. Alternatively, AWS console's API Gateway can be used to test.
-
+***
 **IMPORTANT** AWS CloudFormation uses S3 to upload the files for the stack creation. It is important to remember to delete these S3 buckets.
+
+To delete the stacks created, we have to delete them from AWS CloudFormation page, not from the API Gateway page.
 
 ***
 
