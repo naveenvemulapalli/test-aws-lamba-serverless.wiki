@@ -6,6 +6,14 @@ Welcome to the test-aws-lamba-serverless wiki!
 
      sudo apt install python-pip
 
+Install awscli program:
+
+     sudo apt install awscli
+
+Configure awscli:
+
+     aws configure
+
 Install npm using apt:
 
     sudo apt install npm
@@ -100,37 +108,112 @@ This creates two files in the current workign folder: 'serverless.yml' and 'hand
 Update service name, enable events (for example, http etc.) in the serverless.yml file.
 
 This is sample content inside serverless.yml file:
+```
+service: lambda-testb
 
-     service: lambda-testa
+provider:
+  name: aws
+  runtime: nodejs8.10
 
-     provider:
-       name: aws
-       runtime: nodejs8.10
+functions:
+  hello:
+    handler: handler.hello
+    events:
+      - http:
+          path: users/create
+          method: get
+  test:
+    handler: handler.test
+    events:
+      - http:
+          path: op1/generate
+          method: get
+  op1:
+    handler: handler.op1
 
-     functions:
-       hello:
-         handler: handler.hello
-         events:
-           - http:
-               path: users/create
-               method: get
-       test:
-         handler: handler.test
-         events:
-           - http:
-               path: op1/generate
-               method: get
-       op1:
-         handler: handler.op1
-
-         events:
-           - http:
-               path: op1/create
-               method: get
-
+    events:
+      - http:
+          path: op1/create
+          method: get
+```
 This has a service with three functions - hello, test, op1.
 
 Note: We can have only service per one serverless.yml file. So, to create another server, create another serverless configuration (in another folder).
+
+Also, update 'handler.js' file with following content:
+
+```
+'use strict';
+
+module.exports.hello = async (event, context) => {
+  return {
+    statusCode: 200,
+    body: JSON.stringify({
+      message: 'Go Serverless v1.0! Your function executed successfully!',
+      input: event,
+    }),
+  };
+};
+
+module.exports.test = async (event, context) => {
+  return {
+    statusCode: 200,
+    body: JSON.stringify({
+      message: 'TEST function executed successfully!',
+      input: event,
+    }),
+  };
+};
+
+module.exports.op1 = async (event, context) => {
+  return {
+    statusCode: 200,
+    body: JSON.stringify({
+      message: 'OP1 function executed successfully!',
+      input: event,
+    }),
+  };
+};
+
+```
+Now, execute the following command to deploy to AWS Serverless platform:
+
+     serverless deploy
+
+Console output:
+```
+linbutu@linbutu-VirtualBox:~/work/aws/serverless$ serverless deploy
+Serverless: Packaging service...
+Serverless: Excluding development dependencies...
+Serverless: Creating Stack...
+Serverless: Checking Stack create progress...
+.....
+Serverless: Stack create finished...
+Serverless: Uploading CloudFormation file to S3...
+Serverless: Uploading artifacts...
+Serverless: Uploading service .zip file to S3 (1.76 KB)...
+Serverless: Validating template...
+Serverless: Updating Stack...
+Serverless: Checking Stack update progress...
+........................................................................
+Serverless: Stack update finished...
+Service Information
+service: lambda-testb
+stage: dev
+region: us-east-1
+stack: lambda-testb-dev
+api keys:
+  None
+endpoints:
+  GET - https://8p8at2z9u7.execute-api.us-east-1.amazonaws.com/dev/users/create
+  GET - https://8p8at2z9u7.execute-api.us-east-1.amazonaws.com/dev/op1/generate
+  GET - https://8p8at2z9u7.execute-api.us-east-1.amazonaws.com/dev/op1/create
+functions:
+  hello: lambda-testb-dev-hello
+  test: lambda-testb-dev-test
+  op1: lambda-testb-dev-op1
+linbutu@linbutu-VirtualBox:~/work/aws/serverless$ 
+```
 
 
 To create a template for java:
