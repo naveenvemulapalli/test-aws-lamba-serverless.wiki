@@ -214,6 +214,8 @@ linbutu@linbutu-VirtualBox:~/work/aws/serverless$
 ```
 These endpoints can be tested in a browser. Alternatively, AWS console's API Gateway can be used to test.
 
+**IMPORTANT** AWS CloudFormation uses S3 to upload the files for the stack creation. It is important to remember to delete these S3 buckets.
+
 ***
 
 To create a template for java:
