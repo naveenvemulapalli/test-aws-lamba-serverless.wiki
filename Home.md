@@ -1,4 +1,4 @@
-# A test drive with AWS Lamba functions using serverless platform
+# A test drive with AWS Lambda functions using serverless platform
 
 (optional) install python if planning to run python based scripts on serverless platform
 
