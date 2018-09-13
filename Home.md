@@ -214,7 +214,9 @@ functions:
   op1: lambda-testb-dev-op1
 linbutu@linbutu-VirtualBox:~/work/aws/serverless$ 
 ```
+These endpoints can be tested in a browser. Alternatively, AWS console's API Gateway can be used to test.
 
+***
 
 To create a template for java:
 
