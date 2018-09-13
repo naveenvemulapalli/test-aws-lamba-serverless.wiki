@@ -1,6 +1,4 @@
-Welcome to the test-aws-lamba-serverless wiki!
-
-# reate AWS lamba functions on node.js using serverless program (from OS):
+# A test drive with AWS Lamba functions using serverless platform
 
 (optional) install python if planning to run python based scripts on serverless platform
 
